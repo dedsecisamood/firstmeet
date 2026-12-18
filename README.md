@@ -1,9 +1,5 @@
 # firstmeet
 
-On 18 December 2022, I went to Dhaka and met Samia for the first time. By then we had been together for 206 days, all of it on calls and texts. That same night, Argentina won the World Cup.
-
-Four years later, I built her this.
-
 **Live:** [dedsecisamood.github.io/firstmeet](https://dedsecisamood.github.io/firstmeet/)
 
 ## What it is
