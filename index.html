@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Final · Siam and Samia</title>
+<meta name="claude:search" content="An interactive anniversary page styled like a night match broadcast. The visitor tears a matchday ticket, scrolls a timeline of the 2022 World Cup final told beside a couple's first meeting in Dhaka, takes a penalty in a small game, and sees a count of days together. Dark floodlit stadium look in sky blue, white and gold. A digital love letter or anniversary card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@500;700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#06110d;--pitch:#0c2219;--line:#1d3b2f;--sky:#75aadb;--sky2:#a9cdee;--white:#f6f9fc;--dim:rgba(246,249,252,.66);--gold:#f2c14e;--cond:"Barlow Condensed",system-ui,sans-serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--white);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;height:100svh}
+h1,h2,h3{font-family:var(--cond);font-weight:700;line-height:1.02;margin:0;letter-spacing:.005em}
+p{margin:0}
+.wrap{width:min(640px,100%);margin:0 auto;padding:0 22px}
+.lab{font-family:var(--cond);font-weight:600;font-size:18px;color:var(--sky);margin-bottom:14px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.bn{font:700 13px/1 var(--sans)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ticket gate -->
+<style>
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 70% at 50% 0%,#12382a 0%,var(--night) 62%);transition:opacity .8s ease .5s,visibility 0s linear 1.3s}
+.gate.gone{opacity:0;visibility:hidden}
+.gate .hint{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:var(--dim);font-size:15px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.ticket{display:flex;width:min(420px,100%);border:0;padding:0;background:none;text-align:left;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px) rotate(-.4deg)}}
+.tk-main{flex:1;background:var(--white);color:#0d1b16;border-radius:14px 0 0 14px;padding:22px 20px 20px;position:relative;overflow:hidden}
+.tk-main::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:repeating-linear-gradient(90deg,var(--sky) 0 22px,#fff 22px 44px)}
+.tk-top{display:flex;justify-content:space-between;font:600 15px var(--cond);color:#5b6b66;margin-top:6px}
+.tk-name{font:800 44px/0.95 var(--cond);margin:14px 0 16px;color:#0b1612}
+.tk-name span{color:var(--sky);display:block}
+.tk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:13px;color:#5b6b66}
+.tk-grid b{display:block;font:700 20px/1.1 var(--cond);color:#0b1612}
+.tk-stub{width:92px;background:var(--white);color:#0d1b16;border-radius:0 14px 14px 0;border-left:2px dashed #c9d3cf;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0;transition:transform .9s cubic-bezier(.5,0,.6,1),opacity .9s ease}
+.tk-stub::before,.tk-stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:#0e2c21}
+.tk-stub::before{top:-10px}.tk-stub::after{bottom:-10px}
+.tk-stub .adm{writing-mode:vertical-rl;font:700 18px var(--cond);color:#0b1612}
+.tk-stub .bar{width:46px;height:70px;background:repeating-linear-gradient(0deg,#0b1612 0 2px,transparent 2px 4px,#0b1612 4px 7px,transparent 7px 9px,#0b1612 9px 10px,transparent 10px 13px)}
+.gate.torn .tk-stub{transform:translate(60px,140px) rotate(24deg);opacity:0}
+.gate.torn .ticket{animation:none}
+</style>
+<div class="gate" id="gate">
+  <button class="ticket" id="ticket" aria-label="Tear the ticket to enter">
+    <div class="tk-main">
+      <div class="tk-top"><span>The Final</span><span>Admit two</span></div>
+      <div class="tk-name">Siam &amp;<span>Samia</span></div>
+      <div class="tk-grid">
+        <div>Date<b>18.12.2022</b></div>
+        <div>Venue<b>Dhaka</b></div>
+        <div>Kick-off<b>21:00</b></div>
+        <div>Seat<b>Next to me</b></div>
+      </div>
+    </div>
+    <div class="tk-stub" aria-hidden="true"><span class="adm">Tear here</span><span class="bar"></span></div>
+  </button>
+  <p class="hint">Tap the ticket to go in</p>
+</div>
+
+<!-- hero -->
+<style>
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;background:
+radial-gradient(1px 1px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 27% 8%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 44% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 61% 12%,#fff 60%,transparent),radial-gradient(1px 1px at 78% 26%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 90% 9%,#fff 60%,transparent),radial-gradient(1px 1px at 6% 34%,#fff 60%,transparent),radial-gradient(1px 1px at 53% 4%,#fff 60%,transparent),
+radial-gradient(90% 50% at 50% 100%,#123a2b 0%,transparent 70%),linear-gradient(#030a08,#071a13 70%,#0c2a1e)}
+.fl{position:absolute;top:6%;width:56px;height:20px;border-radius:3px;background:radial-gradient(circle,#fffbe6 30%,transparent 32%) 0 0/9px 10px;box-shadow:0 0 40px 18px rgba(255,250,220,.35);animation:flick 6s infinite}
+.fl.l{left:6%}.fl.r{right:6%}
+.fl::after{content:"";position:absolute;top:10px;width:120vw;height:90svh;background:linear-gradient(180deg,rgba(255,251,230,.16),transparent 75%);clip-path:polygon(0 0,8% 0,62% 100%,22% 100%)}
+.fl.l::after{left:0}.fl.r::after{right:0;transform:scaleX(-1)}
+@keyframes flick{0%,97%,100%{opacity:1}98%{opacity:.7}}
+.hero .wrap{position:relative;z-index:2;padding-top:max(22vh,120px)}
+.hero .when{font:600 19px var(--cond);color:var(--sky2);margin-bottom:16px}
+.hero h1{font-size:clamp(46px,12vw,80px);font-weight:800;line-height:.95}
+.hero h1 em{font-style:normal;color:var(--sky)}
+.hero p{margin-top:20px;color:var(--dim);max-width:30em}
+.pitch{position:absolute;left:0;right:0;bottom:0;width:100%;height:38svh;z-index:1}
+.cue{position:absolute;z-index:3;bottom:24px;left:50%;transform:translateX(-50%);font-size:14px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:6px}
+.cue i{width:1px;height:34px;background:linear-gradient(var(--white),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<section class="hero">
+  <div class="fl l"></div><div class="fl r"></div>
+  <div class="wrap">
+    <div class="when rv">Dhaka · 18 December 2022</div>
+    <h1 class="rv">The whole world was celebrating Argentina's win. <em>Meanwhile, I had my own reason.</em></h1>
+    <p class="rv">Happy first meeting anniversary, Samia.</p>
+  </div>
+  <svg class="pitch" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3324"/><stop offset="1" stop-color="#16472f"/></linearGradient></defs>
+    <polygon points="110,30 290,30 400,200 0,200" fill="url(#pf)"/>
+    <g fill="#ffffff" opacity=".035"><polygon points="128,30 146,30 89,200 44,200"/><polygon points="164,30 182,30 178,200 133,200"/><polygon points="200,30 218,30 267,200 222,200"/><polygon points="236,30 254,30 356,200 311,200"/></g>
+    <g fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2"><polygon points="110,30 290,30 400,200 0,200"/><line x1="56" y1="113" x2="344" y2="113"/><ellipse cx="200" cy="113" rx="54" ry="16"/></g>
+  </svg>
+  <div class="cue"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- first half -->
+<style>
+.half{padding:110px 0 120px;background:var(--pitch)}
+.half h2{font-size:clamp(40px,10vw,64px)}
+.half p.lead{margin-top:18px;color:var(--dim)}
+.track{margin-top:44px}
+.track .ends{display:flex;justify-content:space-between;font:600 16px var(--cond);color:var(--dim);margin-bottom:10px}
+.rail{height:10px;border-radius:10px;background:var(--line);overflow:hidden}
+.rail i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--sky),var(--white));transition:width 2.4s cubic-bezier(.3,.6,.2,1)}
+.days{margin-top:26px;display:flex;align-items:baseline;gap:12px}
+.days b{font:800 clamp(72px,22vw,120px)/.9 var(--cond);color:var(--white)}
+.days span{font:600 22px/1.1 var(--cond);color:var(--sky2)}
+.bug{margin-top:44px;display:inline-flex;align-items:stretch;border-radius:8px;overflow:hidden;font:700 20px/1 var(--cond)}
+.bug span{padding:11px 14px;background:#0a1712}
+.bug .sc{background:var(--white);color:#0b1612;min-width:76px;text-align:center}
+.bug .t{background:var(--sky);color:#06221a}
+.half .after{margin-top:16px;color:var(--dim);font-size:15px}
+</style>
+<section class="half">
+  <div class="wrap">
+    <div class="lab rv">First half</div>
+    <h2 class="rv">206 days of only talking.</h2>
+    <p class="lead rv">We started on 26 May 2022. Calls, texts, voice notes, late nights. We were already us. We just had never been in the same place.</p>
+    <div class="track rv" id="track">
+      <div class="ends"><span>26 May 2022</span><span>18 Dec 2022</span></div>
+      <div class="rail"><i id="railFill"></i></div>
+      <div class="days"><b id="d206">0</b><span>days before<br>I saw you</span></div>
+    </div>
+    <div class="bug rv"><span>Us</span><span class="sc">0 – 1</span><span>Distance</span><span class="t">HT</span></div>
+    <p class="after rv">Distance was winning. Until 18 December.</p>
+  </div>
+</section>
+
+<!-- the night -->
+<style>
+.night{padding:110px 0 80px;background:linear-gradient(var(--night),#081a13)}
+.night h2{font-size:clamp(40px,10vw,64px)}
+.night .lead{margin-top:16px;color:var(--dim)}
+.live{position:sticky;top:12px;z-index:5;margin:36px 0 26px;display:flex;align-items:stretch;width:max-content;max-width:100%;border-radius:8px;overflow:hidden;font:700 19px/1 var(--cond);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.live span{padding:10px 12px;background:#0d1d17}
+.live .dot{display:flex;align-items:center;gap:7px;background:#c8102e;color:#fff}
+.live .dot::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.live .sc{background:var(--white);color:#0b1612;min-width:70px;text-align:center;transition:background .3s}
+.live .sc.pop{background:var(--gold)}
+.live .min{color:var(--sky2);min-width:62px;text-align:center}
+.ev{position:relative;padding:0 0 34px 30px;border-left:1px solid var(--line);margin-left:6px}
+.ev::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--night);border:2px solid var(--sky)}
+.ev .m{font:700 16px var(--cond);color:var(--sky)}
+.ev h3{font-size:26px;margin:4px 0 4px}
+.ev p{color:var(--dim);font-size:16px}
+.ev.us::before{background:var(--gold);border-color:var(--gold)}
+.ev.us .card{background:rgba(242,193,78,.08);border:1px solid rgba(242,193,78,.28);border-radius:14px;padding:16px 18px}
+.ev.us .m{color:var(--gold)}
+.ev.us p{color:var(--white);font-size:17px}
+.ev.big h3{font-size:34px;color:var(--white)}
+</style>
+<section class="night">
+  <div class="wrap">
+    <div class="lab rv">18 December 2022</div>
+    <h2 class="rv">Two stories. One night.</h2>
+    <p class="lead rv">In Lusail, the greatest final anyone had seen. In Dhaka, ours.</p>
+    <div class="live" id="live" aria-live="polite"><span class="dot">Live</span><span>ARG</span><span class="sc" id="liveSc">0 – 0</span><span>FRA</span><span class="min" id="liveMin">0'</span></div>
+    <div id="events"></div>
+  </div>
+</section>
+
+<!-- penalty -->
+<style>
+.pen{padding:110px 0 100px;background:var(--pitch);text-align:center}
+.pen h2{font-size:clamp(38px,9.5vw,60px)}
+.pen .lead{margin-top:14px;color:var(--dim)}
+.goalwrap{position:relative;margin:34px auto 0;width:min(520px,100%)}
+#goal{width:100%;height:auto;display:block;touch-action:manipulation;cursor:crosshair;border-radius:16px}
+#ball{transition:transform .6s cubic-bezier(.15,.75,.3,1)}
+#ball .spin{transform-box:fill-box;transform-origin:center}
+#ball.shot .spin{animation:spin .6s linear}
+@keyframes spin{to{transform:rotate(540deg)}}
+#keeper{transform-box:fill-box;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.3,.8,.3,1) .05s}
+#net.shake{animation:shake .5s ease}
+@keyframes shake{30%{transform:translateY(4px)}60%{transform:translateY(-2px)}}
+.scored{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.scored b{font:800 clamp(64px,20vw,120px)/1 var(--cond);color:var(--gold);opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s cubic-bezier(.2,1.6,.4,1);text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.done .scored b{opacity:1;transform:none}
+.post{margin-top:24px;min-height:120px}
+.post p{color:var(--dim);opacity:0;transition:opacity .6s .3s}
+.done .post p{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:50px;padding:0 26px;border-radius:50px;border:0;background:var(--white);color:#0b1612;font:700 20px var(--cond);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .6s .6s,transform .6s .6s}
+.done .btn{opacity:1;transform:none;pointer-events:auto}
+</style>
+<section class="pen" id="pen">
+  <div class="wrap">
+    <div class="lab rv">Your turn</div>
+    <h2 class="rv">One more penalty. This one is yours, Samia.</h2>
+    <p class="lead rv">Tap anywhere in the goal.</p>
+    <div class="goalwrap rv" id="gw">
+      <svg id="goal" viewBox="0 0 400 300" role="img" aria-label="A goal with a keeper. Tap inside the goal to shoot.">
+        <defs>
+          <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0L12 12M12 0L0 12" stroke="rgba(255,255,255,.22)" stroke-width=".8"/></pattern>
+          <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14402c"/><stop offset="1" stop-color="#1b5538"/></linearGradient>
+          <radialGradient id="lamp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="rgba(255,250,225,.18)"/><stop offset="1" stop-color="rgba(255,250,225,0)"/></radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="#081711"/>
+        <rect width="400" height="300" fill="url(#lamp)"/>
+        <rect y="168" width="400" height="132" fill="url(#grass)"/>
+        <g fill="rgba(255,255,255,.04)"><rect x="0" y="168" width="400" height="22"/><rect x="0" y="212" width="400" height="28"/><rect x="0" y="266" width="400" height="34"/></g>
+        <path d="M30 196H370M90 196L60 168M310 196L340 168" stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none"/>
+        <ellipse cx="200" cy="262" rx="4" ry="2" fill="rgba(255,255,255,.6)"/>
+        <g id="net"><rect x="62" y="40" width="276" height="128" fill="url(#mesh)"/></g>
+        <path d="M60 170V38H340V170" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+        <g id="keeper">
+          <ellipse cx="200" cy="168" rx="20" ry="3" fill="rgba(0,0,0,.35)"/>
+          <rect x="189" y="138" width="9" height="30" rx="4" fill="#2a2f35"/><rect x="202" y="138" width="9" height="30" rx="4" fill="#2a2f35"/>
+          <rect x="184" y="104" width="32" height="40" rx="9" fill="#8f98a3"/>
+          <text x="200" y="130" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="16" fill="#1d2228">D</text>
+          <rect x="160" y="100" width="26" height="8" rx="4" fill="#8f98a3" transform="rotate(-28 186 104)"/><rect x="214" y="100" width="26" height="8" rx="4" fill="#8f98a3" transform="rotate(28 214 104)"/>
+          <circle cx="159" cy="90" r="6" fill="#e9ecef"/><circle cx="241" cy="90" r="6" fill="#e9ecef"/>
+          <circle cx="200" cy="92" r="11" fill="#c99a76"/>
+        </g>
+        <g id="ball"><g class="spin">
+          <circle cx="200" cy="262" r="12" fill="#fff"/>
+          <path d="M200 255l5 4-2 6h-6l-2-6z" fill="#11161a"/>
+          <path d="M188 262l4-1M212 262l-4-1M196 273l1-4M204 273l-1-4" stroke="#11161a" stroke-width="1.6"/>
+        </g></g>
+      </svg>
+      <div class="scored"><b>Goal.</b></div>
+    </div>
+    <div class="post" id="post">
+      <p>Samia scores. Distance is out of the tournament.</p>
+      <button class="btn" id="lift">Lift the trophy</button>
+    </div>
+  </div>
+</section>
+
+<!-- trophy -->
+<style>
+.cup{position:relative;padding:120px 0 120px;text-align:center;color:#0b1a2a;background:repeating-linear-gradient(90deg,#8dbbe3 0 15%,#f6f9fc 15% 30%);overflow:hidden}
+.cup::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 42%,rgba(255,255,255,.85),rgba(255,255,255,0) 75%)}
+.cup .wrap{position:relative}
+.cup svg{width:120px;height:auto;margin:0 auto 26px;display:block;filter:drop-shadow(0 16px 30px rgba(120,80,0,.35))}
+.cup h2{font-size:clamp(34px,8.6vw,54px);color:#0b1a2a}
+.cup h2 span{color:#2c6aa3}
+.cup .name{margin-top:40px;font:800 clamp(80px,26vw,150px)/.9 var(--cond);color:#0b1a2a}
+.cup .bn{display:block;margin-top:10px;font:600 clamp(30px,8vw,44px)/1.2 "Hind Siliguri",sans-serif;color:#b8860b}
+</style>
+<section class="cup" id="cup">
+  <div class="wrap">
+    <svg viewBox="0 0 120 150" aria-hidden="true" class="rv">
+      <defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe39a"/><stop offset=".5" stop-color="#e6ad2e"/><stop offset="1" stop-color="#a8720f"/></linearGradient></defs>
+      <path d="M30 10h60v28c0 22-13 38-30 40-17-2-30-18-30-40z" fill="url(#gd)"/>
+      <path d="M30 18H14c0 20 8 30 20 32M90 18h16c0 20-8 30-20 32" fill="none" stroke="url(#gd)" stroke-width="6" stroke-linecap="round"/>
+      <rect x="54" y="78" width="12" height="26" fill="url(#gd)"/>
+      <path d="M38 104h44l6 18H32z" fill="url(#gd)"/>
+      <rect x="28" y="122" width="64" height="16" rx="3" fill="#2a2116"/>
+      <path d="M60 24l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff7d6"/>
+    </svg>
+    <h2 class="rv">Messi waited 36 years to hold that trophy. <span>I only waited 206 days for mine.</span></h2>
+    <div class="name rv">Samia</div>
+    <span class="bn rv" lang="bn">সামিয়া</span>
+  </div>
+</section>
+
+<!-- days together -->
+<style>
+.stats{padding:110px 0 100px;background:var(--pitch)}
+.stats h2{font-size:clamp(36px,9vw,56px)}
+.stats .range{margin-top:12px;color:var(--dim)}
+.total{margin-top:36px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.total b{font:800 clamp(96px,30vw,180px)/.85 var(--cond);color:var(--gold)}
+.total span{font:600 26px var(--cond);color:var(--white)}
+.split{margin-top:40px;display:flex;height:14px;border-radius:14px;overflow:hidden;background:var(--line)}
+.split i{display:block;height:100%;width:0;transition:width 2s cubic-bezier(.3,.6,.2,1)}
+.split .a{background:var(--sky)}.split .b{background:var(--gold);transition-delay:.4s}
+.legend{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;font-size:15px;color:var(--dim)}
+.legend b{display:block;font:700 30px/1.05 var(--cond);color:var(--white)}
+.legend .a b{color:var(--sky2)}.legend .b b{color:var(--gold)}
+.grid3{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.grid3 div{padding:18px 10px 0 0;font-size:14px;color:var(--dim)}
+.grid3 b{display:block;font:700 clamp(24px,6.6vw,34px)/1.05 var(--cond);color:var(--white)}
+.tick{margin-top:40px;padding:18px 20px;border-radius:14px;background:#0a1813;border:1px solid var(--line);font-size:15px;color:var(--dim)}
+.tick b{display:block;margin-top:4px;font:700 clamp(26px,7.4vw,38px)/1.1 var(--cond);color:var(--white);font-variant-numeric:tabular-nums}
+</style>
+<section class="stats" id="stats">
+  <div class="wrap">
+    <div class="lab rv">Full-time stats</div>
+    <h2 class="rv">Every day together, counted.</h2>
+    <p class="range rv">26 May 2022 to 18 December 2026</p>
+    <div class="total rv"><b id="tot">0</b><span>days together</span></div>
+    <div class="split rv" id="split"><i class="a" id="sa"></i><i class="b" id="sb"></i></div>
+    <div class="legend rv"><div class="a"><b>206</b>days before we met</div><div class="b"><b>1,461</b>days since we met</div></div>
+    <div class="grid3 rv">
+      <div><b>4y 6m 22d</b>together</div>
+      <div><b>40,008</b>hours</div>
+      <div><b>2.4M</b>minutes</div>
+    </div>
+    <div class="tick rv">Right now, and still counting<b id="clock">–</b></div>
+  </div>
+</section>
+
+<!-- closing -->
+<style>
+.end{position:relative;min-height:92svh;display:grid;place-items:center;text-align:center;padding:100px 0;background:radial-gradient(80% 60% at 50% 100%,#123a2b,var(--night) 70%);overflow:hidden}
+.end h2{font-size:clamp(30px,8vw,44px);color:var(--dim);font-weight:600}
+.end h2 + h2{margin-top:6px;font-size:clamp(54px,15vw,96px);color:var(--white);font-weight:800}
+.end .bl{margin-top:34px;font:500 clamp(21px,5.6vw,26px)/1.6 "Hind Siliguri",sans-serif;color:var(--sky2)}
+.end .from{margin-top:28px;font:700 28px "Caveat",cursive;color:var(--gold)}
+.ghost{margin-top:40px;min-height:46px;padding:0 22px;border-radius:46px;background:none;border:1px solid rgba(246,249,252,.3);font:600 18px var(--cond)}
+</style>
+<section class="end">
+  <div class="wrap">
+    <h2 class="rv">Full time? No.</h2>
+    <h2 class="rv">Extra time, forever.</h2>
+    <p class="bl rv" lang="bn">আমাদের প্রথম দেখার আজ চার বছর।<br>ভালোবাসি তোমাকে, সামিয়া।</p>
+    <p class="from rv">Siam</p>
+    <button class="ghost rv" id="replay">Watch it again</button>
+  </div>
+</section>
+
+<!-- sound toggle + confetti -->
+<style>
+.snd{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,249,252,.25);background:rgba(6,17,13,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;transition:opacity .6s}
+.snd.show{opacity:1}
+.snd svg{width:20px;height:20px}
+.snd .x{display:none}.snd.off .x{display:block}.snd.off .w{display:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+</style>
+<button class="snd" id="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="#f6f9fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const state = {entered:false, scored:false};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- match + story timeline ---------- */
+const events = [
+  {m:"21:00 in Dhaka", h:"Kick-off in Lusail", p:"The whole of Bangladesh stopped to watch Argentina.", s:"0 – 0", min:"0'"},
+  {us:1, m:"Meanwhile, in Dhaka", p:"I made the trip just to see you. 206 days of waiting, and then there you were."},
+  {m:"23'", h:"Messi, from the spot", p:"Argentina lead.", s:"1 – 0", min:"23'"},
+  {m:"36'", h:"Di María finishes it", p:"One of the best team goals ever scored in a final.", s:"2 – 0", min:"36'"},
+  {us:1, m:"Meanwhile, in Dhaka", p:"Everyone remembers where they were for this final. I remember it as the day I met you."},
+  {m:"80'", h:"Mbappé, penalty", p:"France are back in it.", s:"2 – 1", min:"80'"},
+  {m:"81'", h:"Mbappé again", p:"Two goals in 97 seconds. The whole country holds its breath.", s:"2 – 2", min:"81'"},
+  {m:"108'", h:"Messi in extra time", p:"Argentina back in front.", s:"3 – 2", min:"108'"},
+  {m:"117'", h:"Mbappé, hat-trick", p:"3–3. Nobody is breathing.", s:"3 – 3", min:"117'"},
+  {m:"120+3'", h:"The save", p:"Martínez stops Kolo Muani one on one. The World Cup is still alive.", s:"3 – 3", min:"123'"},
+  {us:1, m:"Meanwhile, in Dhaka", p:"The country was screaming for Argentina. I was still smiling about you."},
+  {big:1, m:"Penalties", h:"Montiel scores. Argentina win.", p:"4–2 on penalties. After 36 years, they are world champions.", s:"3 – 3", min:"FT", pen:"4–2 pens"},
+  {us:1, m:"And in Dhaka", p:"They needed penalties to win. I had already won."}
+];
+$('events').innerHTML = events.map((e,i)=> e.us
+  ? `<div class="ev us rv" data-i="${i}"><div class="card"><div class="m">${e.m}</div><p>${e.p}</p></div></div>`
+  : `<div class="ev rv${e.big?' big':''}" data-i="${i}"><div class="m">${e.m}</div><h3>${e.h}</h3><p>${e.p}</p></div>`).join('');
+
+/* ---------- reveal on scroll ---------- */
+const revealer = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revealer.unobserve(e.target); } }),{threshold:.15, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>revealer.observe(el));
+
+/* ---------- live scorebug ---------- */
+let lastSc = "0 – 0";
+const scorer = new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return;
+  const e = events[+en.target.dataset.i];
+  if(!e || e.us) return;
+  const sc = e.pen ? "3 – 3 (4–2)" : e.s;
+  $('liveMin').textContent = e.min;
+  if(sc !== lastSc){
+    lastSc = sc; $('liveSc').textContent = sc;
+    const el = $('liveSc'); el.classList.add('pop'); setTimeout(()=>el.classList.remove('pop'),600);
+    if(e.big) { roar(4); burst(140); }
+  }
+}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.ev').forEach(el=>scorer.observe(el));
+
+/* ---------- count-ups ---------- */
+function countUp(el, to, ms){
+  if(reduce){ el.textContent = to.toLocaleString('en-US'); return; }
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1,(t-t0)/ms), v = Math.round(to*(1-Math.pow(1-k,3))); el.textContent = v.toLocaleString('en-US'); if(k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const once = (el, fn, th=.45) => { const o = new IntersectionObserver(es=>{ if(es[0].isIntersecting){ fn(); o.disconnect(); } },{threshold:th}); o.observe(el); };
+once($('track'), ()=>{ $('railFill').style.width='100%'; countUp($('d206'),206,2400); });
+once($('stats'), ()=>{ countUp($('tot'),1667,2600); $('sa').style.width=(206/1667*100)+'%'; $('sb').style.width=(1461/1667*100)+'%'; }, .2);
+
+/* ---------- live clock since 26 May 2022, 00:00 Dhaka time ---------- */
+const start = Date.UTC(2022,4,25,18,0,0);
+const pad = n => String(n).padStart(2,'0');
+function tickClock(){
+  let s = Math.floor((Date.now()-start)/1000);
+  const d = Math.floor(s/86400); s%=86400;
+  $('clock').textContent = `${d.toLocaleString('en-US')} days  ${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`;
+}
+tickClock(); setInterval(tickClock,1000);
+
+/* ---------- sound (made in the browser, no files) ---------- */
+let ac = null, soundOn = true, noiseBuf = null;
+function audio(){
+  try{
+    if(!ac){ ac = new (window.AudioContext||window.webkitAudioContext)(); }
+    if(ac.state==='suspended') ac.resume();
+  }catch(err){ ac = null; }
+  return ac;
+}
+function whistle(){
+  const a = audio(); if(!a||!soundOn) return;
+  const t = a.currentTime;
+  [[0,.2],[.3,.7]].forEach(([d,len])=>{
+    const o=a.createOscillator(), g=a.createGain(), l=a.createOscillator(), lg=a.createGain();
+    o.type='sine'; o.frequency.value=2850; l.frequency.value=34; lg.gain.value=140;
+    l.connect(lg); lg.connect(o.frequency); o.connect(g); g.connect(a.destination);
+    g.gain.setValueAtTime(0,t+d); g.gain.linearRampToValueAtTime(.07,t+d+.02);
+    g.gain.setValueAtTime(.07,t+d+len-.04); g.gain.linearRampToValueAtTime(0,t+d+len);
+    o.start(t+d); l.start(t+d); o.stop(t+d+len+.05); l.stop(t+d+len+.05);
+  });
+}
+function roar(sec){
+  const a = audio(); if(!a||!soundOn) return;
+  if(!noiseBuf){ noiseBuf = a.createBuffer(1, a.sampleRate*2, a.sampleRate); const ch = noiseBuf.getChannelData(0); for(let i=0;i<ch.length;i++) ch[i]=Math.random()*2-1; }
+  const t = a.currentTime;
+  [[700,.6,.22],[260,.9,.18]].forEach(([f,q,vol])=>{
+    const src=a.createBufferSource(), bp=a.createBiquadFilter(), g=a.createGain();
+    src.buffer=noiseBuf; src.loop=true; bp.type='bandpass'; bp.frequency.value=f; bp.Q.value=q;
+    src.connect(bp); bp.connect(g); g.connect(a.destination);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.5); g.gain.exponentialRampToValueAtTime(.001,t+sec);
+    src.start(t); src.stop(t+sec+.1);
+  });
+}
+$('snd').addEventListener('click',()=>{ soundOn=!soundOn; $('snd').classList.toggle('off',!soundOn); if(soundOn) audio(); });
+
+/* ---------- confetti ---------- */
+const cv = $('fx'), cx = cv.getContext('2d');
+let parts = [], raf = 0;
+function size(){ const r = devicePixelRatio||1; cv.width = innerWidth*r; cv.height = innerHeight*r; cx.setTransform(r,0,0,r,0,0); }
+size(); addEventListener('resize', size);
+const cols = ['#75aadb','#ffffff','#f2c14e','#a9cdee'];
+function burst(n){
+  if(reduce) return;
+  for(let i=0;i<n;i++){
+    const left = i%2===0;
+    parts.push({x:left?-10:innerWidth+10, y:innerHeight*0.7, vx:(left?1:-1)*(4+Math.random()*7), vy:-(9+Math.random()*9), w:6+Math.random()*6, h:10+Math.random()*8, r:Math.random()*6, vr:(Math.random()-.5)*.4, c:cols[i%cols.length], life:0});
+  }
+  if(!raf) raf = requestAnimationFrame(draw);
+}
+function draw(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(p=>{ p.vy+=.25; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life++;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.scale(1,Math.cos(p.life*.15)); cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); });
+  parts = parts.filter(p=>p.y<innerHeight+40 && p.life<400);
+  raf = parts.length ? requestAnimationFrame(draw) : 0;
+  if(!raf) cx.clearRect(0,0,innerWidth,innerHeight);
+}
+
+/* ---------- ticket gate ---------- */
+function enter(instant){
+  state.entered = true; save();
+  document.body.classList.remove('locked');
+  $('snd').classList.add('show');
+  if(instant){ $('gate').classList.add('torn','gone'); return; }
+  $('gate').classList.add('torn');
+  whistle();
+  setTimeout(()=>$('gate').classList.add('gone'),20);
+}
+$('ticket').addEventListener('click',()=>enter(false));
+
+/* ---------- penalty ---------- */
+const svg = $('goal');
+function shoot(x,y){
+  if(state.scored) return;
+  x = Math.max(78,Math.min(322,x)); y = Math.max(54,Math.min(156,y));
+  state.scored = true; save();
+  const dir = x < 200 ? 1 : -1;
+  $('keeper').style.transform = `translate(${dir*96}px,18px) rotate(${dir*72}deg)`;
+  const ball = $('ball');
+  ball.classList.add('shot');
+  ball.style.transform = `translate(${x-200}px,${y-262}px) scale(.62)`;
+  setTimeout(()=>{
+    $('net').classList.add('shake');
+    $('pen').classList.add('done');
+    roar(3.6); burst(180);
+  }, reduce ? 0 : 600);
+}
+svg.addEventListener('click', ev=>{
+  const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+  const m = svg.getScreenCTM(); if(!m) return;
+  const p = pt.matrixTransform(m.inverse());
+  if(p.x<62||p.x>338||p.y<40||p.y>170) return;
+  shoot(p.x,p.y);
+});
+$('lift').addEventListener('click',()=>{ $('cup').scrollIntoView({behavior: reduce?'auto':'smooth'}); setTimeout(()=>{ burst(160); roar(3); }, 700); });
+
+/* ---------- replay ---------- */
+$('replay').addEventListener('click',()=>{
+  state.entered=false; state.scored=false; save();
+  $('pen').classList.remove('done'); $('net').classList.remove('shake');
+  $('keeper').style.transform=''; $('ball').style.transform=''; $('ball').classList.remove('shot');
+  lastSc="0 – 0"; $('liveSc').textContent=lastSc; $('liveMin').textContent="0'";
+  window.scrollTo({top:0,behavior:'auto'});
+  $('gate').classList.remove('torn','gone'); document.body.classList.add('locked');
+});
+
+/* ---------- keep state across page refreshes ---------- */
+function save(){ try{ window.claude?.hot?.snapshot(()=>({...state})); }catch(err){} }
+function boot(d){
+  d = d || {};
+  if(d.entered) enter(true);
+  if(d.scored){ state.scored=true; $('keeper').style.transform='translate(-96px,18px) rotate(-72deg)'; $('ball').style.transform='translate(60px,-150px) scale(.62)'; $('pen').classList.add('done'); }
+}
+const hot = window.claude?.hot;
+if(hot?.ready) hot.ready(boot); else boot(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
